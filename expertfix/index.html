@@ -1,0 +1,1352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ExpertFixServices - ICF Home Construction Ireland</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="preload" href="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=1200&q=80&fm=webp" as="image" fetchpriority="high">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js" defer></script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --dark:#0E1C2F;
+  --dark2:#162030;
+  --blue:#1A5CFF;
+  --blue-light:#EEF3FF;
+  --white:#FFFFFF;
+  --off:#F5F4F1;
+  --text:#111827;
+  --muted:#6B7280;
+  --border:rgba(0,0,0,0.09);
+  --serif:'DM Serif Display',serif;
+  --sans:'DM Sans',sans-serif;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--white);color:var(--text);overflow-x:hidden}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:20px 52px;background:rgba(14,28,47,0.96);backdrop-filter:blur(12px)}
+.nav-logo{font-family:var(--serif);font-size:19px;color:#fff;letter-spacing:-0.3px;text-decoration:none}
+.nav-logo span{color:#6B9FFF}
+.nav-links{display:flex;gap:32px}
+.nav-links a{font-size:13px;font-weight:400;color:rgba(255,255,255,0.55);text-decoration:none;letter-spacing:0.2px;transition:color .2s}
+.nav-links a:hover{color:#fff}
+.nav-right{display:flex;align-items:center;gap:14px}
+.lang-toggle{display:flex;background:rgba(255,255,255,0.08);border-radius:20px;padding:3px;gap:2px}
+.lang-btn{padding:4px 11px;border-radius:16px;border:none;background:transparent;font-family:var(--sans);font-size:11px;font-weight:600;cursor:pointer;color:rgba(255,255,255,0.5);transition:all .2s;letter-spacing:1px}
+.lang-btn.active{background:rgba(255,255,255,0.12);color:#fff}
+.nav-cta{padding:9px 20px;background:transparent;color:#fff;border:1px solid rgba(255,255,255,0.25);border-radius:6px;font-family:var(--sans);font-size:13px;font-weight:500;cursor:pointer;transition:all .2s;text-decoration:none;display:inline-block}
+.nav-cta:hover{background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.55)}
+.nav-hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:4px}
+.nav-hamburger span{display:block;width:22px;height:2px;background:#fff;border-radius:2px;transition:all .3s}
+.nav-hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.nav-hamburger.open span:nth-child(2){opacity:0}
+.nav-hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* MOBILE MENU */
+.mobile-menu{display:none;position:fixed;inset:0;top:61px;background:var(--dark);z-index:99;padding:32px 24px;flex-direction:column;border-top:1px solid rgba(255,255,255,0.08)}
+.mobile-menu.open{display:flex}
+.mobile-menu a{font-size:18px;font-weight:400;color:rgba(255,255,255,0.75);text-decoration:none;padding:18px 0;border-bottom:1px solid rgba(255,255,255,0.07);letter-spacing:-0.3px}
+.mobile-menu a:hover{color:#fff}
+.mobile-menu-bottom{margin-top:32px;display:flex;flex-direction:column;gap:12px}
+
+/* HERO */
+#hero{min-height:100vh;display:grid;grid-template-columns:45fr 55fr}
+.hero-left{background:var(--dark);padding:0 56px;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden;min-height:100vh}
+.hero-left::before{content:'';position:absolute;top:-120px;left:-80px;width:420px;height:420px;background:radial-gradient(circle,rgba(26,92,255,0.12) 0%,transparent 70%);pointer-events:none}
+.hero-left::after{content:'';position:absolute;bottom:-80px;right:-40px;width:280px;height:280px;background:radial-gradient(circle,rgba(26,92,255,0.08) 0%,transparent 70%);pointer-events:none}
+.hero-inner{position:relative;z-index:1;padding-top:80px}
+.hero-eyebrow{font-size:10px;font-weight:500;letter-spacing:3.5px;text-transform:uppercase;color:rgba(255,255,255,0.35);margin-bottom:36px;display:flex;align-items:center;gap:14px}
+.hero-eyebrow::before{content:'';width:28px;height:1px;background:rgba(255,255,255,0.2)}
+h1{font-family:var(--serif);font-size:clamp(38px,4.2vw,66px);color:#fff;line-height:1.08;letter-spacing:-0.5px;margin-bottom:28px}
+h1 em{font-style:italic;color:rgba(255,255,255,0.55)}
+.hero-sub{font-size:15px;color:rgba(255,255,255,0.5);line-height:1.75;max-width:400px;margin-bottom:48px;font-weight:300}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap}
+.btn-outline-light{display:inline-flex;align-items:center;gap:8px;padding:14px 28px;background:transparent;color:#fff;border:1px solid rgba(255,255,255,0.3);border-radius:6px;font-family:var(--sans);font-size:14px;font-weight:500;cursor:pointer;text-decoration:none;transition:all .25s}
+.btn-outline-light:hover{background:rgba(255,255,255,0.07);border-color:rgba(255,255,255,0.65)}
+.btn-wa-hero{display:inline-flex;align-items:center;gap:9px;padding:14px 28px;background:#25D366;color:#fff;border:none;border-radius:6px;font-family:var(--sans);font-size:14px;font-weight:500;cursor:pointer;text-decoration:none;transition:all .25s;letter-spacing:0.2px}
+.btn-wa-hero:hover{background:#1DAA55;transform:translateY(-2px);box-shadow:0 8px 24px rgba(37,211,102,0.35)}
+.hero-stats{display:flex;gap:0;margin-top:56px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:12px;overflow:hidden;backdrop-filter:blur(8px)}
+.hero-stat-item{flex:1;padding:20px 24px;border-right:1px solid rgba(255,255,255,0.08)}
+.hero-stat-item:last-child{border-right:none}
+.hero-stat-num{font-family:var(--serif);font-size:32px;color:#fff;line-height:1;margin-bottom:5px}
+.hero-stat-label{font-size:11px;color:rgba(255,255,255,0.4);letter-spacing:0.4px;line-height:1.4}
+.hero-right{position:relative;overflow:hidden}
+.hero-right img{width:100%;height:100%;object-fit:cover;min-height:100vh;display:block}
+.hero-badge{position:absolute;bottom:40px;left:36px;background:rgba(14,28,47,0.88);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.12);border-radius:10px;padding:18px 22px;color:#fff;max-width:200px}
+.hero-badge strong{font-family:var(--serif);font-size:24px;display:block;line-height:1;margin-bottom:6px}
+.hero-badge span{font-size:11px;color:rgba(255,255,255,0.5);letter-spacing:0.5px;line-height:1.4;display:block}
+
+/* MARQUEE */
+.marquee-wrap{background:var(--off);padding:15px 0;overflow:hidden;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.marquee-track{display:flex;white-space:nowrap;animation:marquee 34s linear infinite}
+.marquee-item{display:inline-flex;align-items:center;gap:16px;padding:0 28px;font-size:11px;font-weight:500;letter-spacing:2.5px;color:var(--muted);text-transform:uppercase}
+.marquee-dot{width:3px;height:3px;border-radius:50%;background:var(--muted);opacity:0.45}
+@keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* SERVICES */
+#services{padding:100px 56px;background:var(--white)}
+.sec-eyebrow{font-size:10px;font-weight:500;letter-spacing:3px;text-transform:uppercase;color:var(--muted);margin-bottom:16px;display:flex;align-items:center;gap:12px}
+.sec-eyebrow::before,.sec-eyebrow::after{content:'';flex:1;max-width:36px;height:1px;background:var(--border)}
+.sec-eyebrow.left::before,.sec-eyebrow.left::after{display:none}
+.sec-eyebrow.center{justify-content:center}
+.sec-h2{font-family:var(--serif);font-size:clamp(30px,3.2vw,50px);color:var(--text);line-height:1.15;letter-spacing:-0.5px}
+.sec-h2.light{color:#fff}
+.sec-h2 em{font-style:italic;color:var(--muted)}
+.sec-h2.light em{color:rgba(255,255,255,0.45)}
+.services-hdr{text-align:center;margin-bottom:64px}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
+.svc-card{position:relative;overflow:hidden;aspect-ratio:3/4;cursor:pointer}
+.svc-card img{width:100%;height:100%;object-fit:cover;transition:transform .65s ease;display:block}
+.svc-card:hover img{transform:scale(1.06)}
+.svc-ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(8,15,28,0.88) 0%,rgba(8,15,28,0.25) 50%,transparent 100%)}
+.svc-info{position:absolute;bottom:0;left:0;right:0;padding:32px 28px}
+.svc-tag{font-size:9px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:rgba(255,255,255,0.5);margin-bottom:10px}
+.svc-name{font-family:var(--serif);font-size:22px;color:#fff;line-height:1.2}
+.svc-desc{font-size:13px;color:rgba(255,255,255,0.6);margin-top:10px;line-height:1.6;max-height:0;overflow:hidden;opacity:0;transition:max-height .4s,opacity .4s}
+.svc-card:hover .svc-desc{max-height:80px;opacity:1}
+
+/* WHY ICF */
+#why{display:grid;grid-template-columns:1fr 1fr}
+.why-left{background:var(--dark);padding:100px 64px;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}
+.why-left::after{content:'';position:absolute;bottom:-80px;right:-60px;width:280px;height:280px;background:radial-gradient(circle,rgba(26,92,255,0.09) 0%,transparent 70%);pointer-events:none}
+.why-left .sec-eyebrow{color:rgba(255,255,255,0.35)}
+.why-sub{font-size:14px;color:rgba(255,255,255,0.5);line-height:1.78;margin:20px 0 44px;max-width:380px;font-weight:300}
+.why-list{display:flex;flex-direction:column}
+.why-item{display:flex;align-items:flex-start;gap:18px;padding:20px 0;border-bottom:1px solid rgba(255,255,255,0.07)}
+.why-item:first-child{border-top:1px solid rgba(255,255,255,0.07)}
+.why-num{font-size:10px;font-weight:600;letter-spacing:2px;color:rgba(255,255,255,0.25);min-width:28px;padding-top:3px}
+.why-text h4{font-size:14px;font-weight:500;color:#fff;margin-bottom:4px}
+.why-text p{font-size:13px;color:rgba(255,255,255,0.45);line-height:1.6;font-weight:300}
+.why-nav{display:flex;gap:10px;margin-top:40px}
+.why-nav-btn{width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,0.18);background:transparent;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .2s;font-size:15px}
+.why-nav-btn:hover{background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.45)}
+.why-right{position:relative;overflow:hidden}
+.why-right img{width:100%;height:100%;object-fit:cover;min-height:700px;display:block}
+.why-tag{position:absolute;top:32px;left:32px;background:rgba(14,28,47,0.85);backdrop-filter:blur(8px);color:rgba(255,255,255,0.65);font-size:9px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;padding:8px 14px;border-radius:4px;border:1px solid rgba(255,255,255,0.12)}
+
+/* FEATURES */
+#features{padding:100px 56px;background:var(--white)}
+.features-hdr{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:56px;gap:32px}
+.features-hdr-right{font-size:13px;color:var(--muted);max-width:280px;line-height:1.65;font-weight:300}
+.features-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.feat-card{padding:32px 24px;border:1px solid var(--border);border-radius:10px;transition:all .3s}
+.feat-card:hover{border-color:rgba(26,92,255,0.25);box-shadow:0 8px 40px rgba(26,92,255,0.06);transform:translateY(-3px)}
+.feat-icon{width:46px;height:46px;border-radius:9px;background:var(--off);display:flex;align-items:center;justify-content:center;margin-bottom:20px;color:var(--blue)}
+.feat-card h4{font-family:var(--serif);font-size:16px;color:var(--text);margin-bottom:8px;line-height:1.3}
+.feat-card p{font-size:12px;color:var(--muted);line-height:1.65;font-weight:300}
+
+/* STATS */
+#stats{background:var(--dark);padding:72px 56px}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.stat-item{padding:28px 36px;border-right:1px solid rgba(255,255,255,0.07);text-align:center}
+.stat-item:last-child{border-right:none}
+.stat-num{font-family:var(--serif);font-size:50px;color:#fff;line-height:1;margin-bottom:10px;letter-spacing:-1px}
+.stat-label{font-size:12px;color:rgba(255,255,255,0.4);line-height:1.5;font-weight:300}
+
+/* PROCESS */
+#process{padding:100px 56px;background:var(--off)}
+.process-hdr{margin-bottom:60px}
+.process-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.proc-card{background:var(--white);border-radius:10px;padding:34px 26px;border:1px solid var(--border)}
+.proc-step{font-size:10px;font-weight:600;letter-spacing:2px;color:var(--muted);margin-bottom:24px;text-transform:uppercase;display:flex;align-items:center;gap:10px}
+.proc-step::after{content:'';flex:1;height:1px;background:var(--border)}
+.proc-card h3{font-family:var(--serif);font-size:19px;color:var(--text);margin-bottom:12px;line-height:1.3}
+.proc-card p{font-size:13px;color:var(--muted);line-height:1.65;font-weight:300}
+
+/* PROJECTS */
+#projects{padding:100px 56px;background:var(--white)}
+.proj-hdr{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:44px;gap:24px}
+.proj-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.proj-card{position:relative;overflow:hidden;border-radius:8px;cursor:pointer}
+.proj-card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .55s}
+.proj-card:hover img{transform:scale(1.04)}
+.proj-card.tall{aspect-ratio:3/4;grid-row:span 2}
+.proj-card:not(.tall){aspect-ratio:16/9}
+.proj-ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(8,15,28,0.75) 0%,transparent 55%);opacity:0;transition:opacity .3s}
+.proj-card:hover .proj-ov{opacity:1}
+.proj-info{position:absolute;bottom:0;left:0;right:0;padding:22px;transform:translateY(5px);transition:transform .3s}
+.proj-tag{font-size:9px;letter-spacing:2px;color:rgba(255,255,255,0.6);margin-bottom:5px;text-transform:uppercase;font-weight:500}
+.proj-name{font-family:var(--serif);font-size:19px;color:#fff}
+
+/* TESTIMONIALS */
+#testimonials{padding:100px 56px;background:var(--dark)}
+#testimonials .testi-meta{margin-bottom:56px}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.testi-card{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.09);border-radius:10px;padding:30px;transition:all .3s}
+.testi-card:hover{background:rgba(255,255,255,0.07)}
+.testi-card.feat{background:rgba(26,92,255,0.18);border-color:rgba(26,92,255,0.35)}
+.testi-stars{display:flex;gap:3px;margin-bottom:18px}
+.star{width:13px;height:13px}
+.testi-text{font-size:14px;line-height:1.75;color:rgba(255,255,255,0.7);margin-bottom:26px;font-style:italic;font-weight:300}
+.testi-author{display:flex;align-items:center;gap:12px;padding-top:18px;border-top:1px solid rgba(255,255,255,0.07)}
+.testi-avatar{width:36px;height:36px;border-radius:50%;object-fit:cover;flex-shrink:0;opacity:0.85}
+.testi-name{font-size:13px;font-weight:500;color:#fff}
+.testi-role{font-size:11px;color:rgba(255,255,255,0.4);margin-top:2px}
+
+/* PRICING */
+#pricing{padding:100px 56px;background:var(--white)}
+.pricing-hdr{text-align:center;margin-bottom:60px}
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.price-card{border:1px solid var(--border);border-radius:12px;padding:36px 30px;position:relative;transition:all .3s}
+.price-card:hover:not(.hit){transform:translateY(-4px);box-shadow:0 16px 60px rgba(0,0,0,0.07)}
+.price-card.hit{background:var(--dark);border-color:var(--dark)}
+.price-badge{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--blue);color:#fff;font-size:9px;font-weight:600;letter-spacing:1.5px;padding:5px 14px;border-radius:20px;white-space:nowrap;text-transform:uppercase}
+.price-tier{font-size:10px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--muted);margin-bottom:22px}
+.price-card.hit .price-tier{color:rgba(255,255,255,0.4)}
+.price-amount{font-family:var(--serif);font-size:46px;color:var(--text);line-height:1;margin-bottom:6px;letter-spacing:-1px;display:flex;align-items:flex-start;gap:4px}
+.price-amount sup{font-family:var(--sans);font-size:19px;margin-top:10px;font-weight:400}
+.price-card.hit .price-amount,.price-card.hit .price-period,.price-card.hit .price-feat{color:#fff}
+.price-period{font-size:12px;color:var(--muted);margin-bottom:6px}
+.price-sub{font-size:13px;color:var(--muted);margin-bottom:26px;line-height:1.55;font-weight:300}
+.price-card.hit .price-sub{color:rgba(255,255,255,0.45)}
+.price-div{height:1px;background:var(--border);margin-bottom:22px}
+.price-card.hit .price-div{background:rgba(255,255,255,0.1)}
+.price-feat{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--text);margin-bottom:10px;font-weight:300}
+.price-card.hit .price-feat{color:rgba(255,255,255,0.8)}
+.chk{width:15px;height:15px;color:var(--blue);flex-shrink:0}
+.price-card.hit .chk{color:rgba(255,255,255,0.55)}
+.price-btn{width:100%;margin-top:24px;padding:13px;border-radius:7px;font-family:var(--sans);font-size:13px;font-weight:500;cursor:pointer;transition:all .2s;letter-spacing:0.2px}
+.pbtn-out{background:transparent;border:1px solid var(--border);color:var(--text)}
+.pbtn-out:hover{border-color:var(--blue);color:var(--blue)}
+.pbtn-ghost{background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.18);color:#fff}
+.pbtn-ghost:hover{background:rgba(255,255,255,0.15)}
+
+/* FAQ */
+#faq{padding:100px 56px;background:var(--off)}
+.faq-hdr{margin-bottom:52px}
+.faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+.faq-list{display:flex;flex-direction:column}
+.faq-item{border-bottom:1px solid var(--border)}
+.faq-q{display:flex;justify-content:space-between;align-items:center;padding:20px 0;cursor:pointer;gap:16px}
+.faq-q-text{font-size:14px;font-weight:500;color:var(--text);letter-spacing:-0.2px;line-height:1.45}
+.faq-icon{width:24px;height:24px;border-radius:50%;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .3s;color:var(--muted)}
+.faq-item.open .faq-icon{background:var(--dark);border-color:var(--dark);color:#fff;transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease,padding .35s ease}
+.faq-item.open .faq-a{max-height:200px;padding-bottom:20px}
+.faq-a p{font-size:13px;color:var(--muted);line-height:1.75;font-weight:300}
+.faq-img-wrap{border-radius:10px;overflow:hidden;position:sticky;top:120px}
+.faq-img-wrap img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+
+/* CONTACT */
+#contact{display:grid;grid-template-columns:1fr 1fr}
+.contact-left{background:var(--dark);padding:100px 64px;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}
+.contact-left::before{content:'';position:absolute;top:-80px;right:-60px;width:300px;height:300px;background:radial-gradient(circle,rgba(26,92,255,0.1) 0%,transparent 70%);pointer-events:none}
+.contact-left .sec-eyebrow{color:rgba(255,255,255,0.35)}
+.cl-sub{font-size:14px;color:rgba(255,255,255,0.5);line-height:1.75;margin:20px 0 44px;font-weight:300}
+.c-detail{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.c-icon{width:40px;height:40px;background:rgba(255,255,255,0.06);border-radius:8px;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.6);flex-shrink:0;border:1px solid rgba(255,255,255,0.08)}
+.c-label{font-size:10px;color:rgba(255,255,255,0.35);letter-spacing:0.5px;margin-bottom:3px}
+.c-val{font-size:14px;color:#fff;font-weight:400}
+.wa-block{margin-top:36px;background:rgba(255,255,255,0.04);border-radius:10px;padding:26px;border:1px solid rgba(255,255,255,0.09)}
+.wa-block h4{font-family:var(--serif);font-size:18px;color:#fff;margin-bottom:8px}
+.wa-block p{font-size:13px;color:rgba(255,255,255,0.45);margin-bottom:18px;line-height:1.65;font-weight:300}
+.btn-wa-big{display:inline-flex;align-items:center;gap:10px;padding:13px 24px;background:#25D366;color:#fff;border:none;border-radius:7px;font-family:var(--sans);font-size:14px;font-weight:500;cursor:pointer;text-decoration:none;transition:all .25s}
+.btn-wa-big:hover{background:#1DAA55;transform:translateY(-2px)}
+.contact-right{padding:80px 64px;background:var(--off);display:flex;align-items:center}
+form{width:100%;display:flex;flex-direction:column;gap:14px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{font-size:10px;font-weight:600;color:var(--muted);letter-spacing:1.2px;text-transform:uppercase;margin-bottom:5px;display:block}
+input,textarea,select{width:100%;padding:12px 15px;border:1.5px solid var(--border);border-radius:7px;font-family:var(--sans);font-size:14px;color:var(--text);background:#fff;transition:border-color .2s;outline:none;font-weight:300}
+input:focus,textarea:focus,select:focus{border-color:var(--blue)}
+textarea{resize:none;height:90px;line-height:1.6}
+.form-submit{padding:14px;background:var(--dark);color:#fff;border:none;border-radius:7px;font-family:var(--sans);font-size:14px;font-weight:500;cursor:pointer;transition:all .25s;margin-top:4px}
+.form-submit:hover{background:var(--blue)}
+.form-note{font-size:11px;color:var(--muted);text-align:center;font-weight:300}
+
+/* FOOTER */
+footer{background:#060C18;color:#fff;padding:64px 56px 40px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;margin-bottom:52px}
+.footer-logo{font-family:var(--serif);font-size:19px;color:#fff;margin-bottom:12px}
+.footer-logo span{color:#6B9FFF}
+.footer-brand p{font-size:13px;color:rgba(255,255,255,0.35);line-height:1.75;max-width:240px;font-weight:300}
+.footer-col h5{font-size:9px;font-weight:600;letter-spacing:2.5px;color:rgba(255,255,255,0.3);margin-bottom:16px;text-transform:uppercase}
+.footer-col a{display:block;font-size:13px;color:rgba(255,255,255,0.45);text-decoration:none;margin-bottom:10px;transition:color .2s;font-weight:300}
+.footer-col a:hover{color:#fff}
+.footer-bottom{border-top:1px solid rgba(255,255,255,0.06);padding-top:26px;display:flex;justify-content:space-between;align-items:center}
+.footer-copy{font-size:12px;color:rgba(255,255,255,0.25);font-weight:300}
+.footer-tag{font-size:10px;color:rgba(255,255,255,0.2);letter-spacing:2px;text-transform:uppercase}
+
+/* CHAT FAB */
+.chat-fab{position:fixed;bottom:88px;right:24px;z-index:200;width:50px;height:50px;background:var(--dark);border-radius:50%;border:1px solid rgba(255,255,255,0.1);cursor:pointer;display:flex;align-items:center;justify-content:center;color:#fff;box-shadow:0 8px 28px rgba(0,0,0,0.3);transition:all .3s}
+.chat-fab:hover{transform:scale(1.08);background:var(--dark2)}
+.chat-fab-badge{position:absolute;top:-2px;right:-2px;width:11px;height:11px;background:#FF3B3B;border-radius:50%;border:2px solid #fff;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.2)}}
+.chat-window{position:fixed;bottom:150px;right:24px;z-index:200;width:340px;height:450px;background:#fff;border-radius:14px;border:1px solid var(--border);box-shadow:0 24px 80px rgba(0,0,0,0.14);display:none;flex-direction:column;overflow:hidden}
+.chat-window.open{display:flex}
+.chat-head{background:var(--dark);padding:18px 20px;color:#fff;display:flex;align-items:center;gap:12px}
+.chat-avatar{width:32px;height:32px;background:rgba(255,255,255,0.08);border-radius:50%;display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,0.12)}
+.chat-head-info h4{font-size:14px;font-weight:500;margin-bottom:1px}
+.chat-head-info p{font-size:11px;opacity:0.55;font-weight:300}
+.chat-status{width:7px;height:7px;background:#4ADE80;border-radius:50%;margin-left:auto}
+.chat-body{flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:82%;padding:10px 14px;border-radius:11px;font-size:13px;line-height:1.55;font-weight:300}
+.msg.bot{background:var(--off);color:var(--text);border-bottom-left-radius:3px;align-self:flex-start}
+.msg.user{background:var(--dark);color:#fff;border-bottom-right-radius:3px;align-self:flex-end}
+.chat-footer{padding:12px;border-top:1px solid var(--border);display:flex;gap:8px}
+.chat-input{flex:1;border:1.5px solid var(--border);border-radius:7px;padding:9px 13px;font-family:var(--sans);font-size:13px;outline:none;transition:border-color .2s;font-weight:300}
+.chat-input:focus{border-color:var(--blue)}
+.chat-send{width:35px;height:35px;background:var(--dark);border:none;border-radius:7px;display:flex;align-items:center;justify-content:center;color:#fff;cursor:pointer;flex-shrink:0;transition:background .2s}
+.chat-send:hover{background:var(--blue)}
+.chat-chips{display:flex;flex-wrap:wrap;gap:5px;padding:0 18px 11px}
+.chip{padding:5px 11px;background:var(--off);border:1px solid var(--border);border-radius:20px;font-size:11px;color:var(--text);cursor:pointer;transition:all .2s;font-weight:300}
+.chip:hover{background:var(--dark);color:#fff;border-color:var(--dark)}
+.typing-indicator{display:flex;align-items:center;gap:5px;padding:14px 16px}
+.typing-indicator span{width:7px;height:7px;background:var(--muted);border-radius:50%;animation:typingBounce 1.2s ease infinite}
+.typing-indicator span:nth-child(2){animation-delay:.2s}
+.typing-indicator span:nth-child(3){animation-delay:.4s}
+@keyframes typingBounce{0%,60%,100%{transform:translateY(0);opacity:.4}30%{transform:translateY(-6px);opacity:1}}
+
+/* WA FLOAT */
+.wa-float{position:fixed;bottom:24px;right:24px;z-index:200;width:50px;height:50px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;text-decoration:none;box-shadow:0 8px 28px rgba(37,211,102,0.38);transition:all .3s}
+.wa-float:hover{transform:scale(1.1)}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.22,.61,.36,1),transform .7s cubic-bezier(.22,.61,.36,1)}
+.reveal.visible{opacity:1;transform:none}
+.d1{transition-delay:.12s}.d2{transition-delay:.22s}.d3{transition-delay:.32s}.d4{transition-delay:.42s}
+
+/* HERO ENTRANCE */
+@keyframes heroFadeUp{from{opacity:0;transform:translateY(36px)}to{opacity:1;transform:none}}
+@keyframes heroFadeIn{from{opacity:0}to{opacity:1}}
+@keyframes badgeFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes marqueeAnim{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+@keyframes shimmer{0%{background-position:200% center}100%{background-position:-200% center}}
+.hero-inner{animation:heroFadeUp .9s cubic-bezier(.22,.61,.36,1) .1s both}
+.hero-right img{animation:heroFadeIn 1.1s ease .25s both}
+.hero-badge{animation:badgeFloat 4s ease-in-out infinite, heroFadeIn .8s ease .6s both}
+
+/* CARD HOVERS */
+.svc-card{transition:box-shadow .4s ease}
+.svc-card:hover{box-shadow:0 24px 60px rgba(0,0,0,0.22)}
+.feat-card{transition:border-color .3s,box-shadow .3s,transform .35s cubic-bezier(.22,.61,.36,1)}
+.proc-card{transition:border-color .3s,box-shadow .3s,transform .35s cubic-bezier(.22,.61,.36,1)}
+.proc-card:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(0,0,0,0.07);border-color:rgba(26,92,255,0.2)}
+.testi-card{transition:background .3s,transform .35s cubic-bezier(.22,.61,.36,1),box-shadow .35s}
+.testi-card:hover{transform:translateY(-4px);box-shadow:0 16px 48px rgba(0,0,0,0.18)}
+.price-card{transition:transform .35s cubic-bezier(.22,.61,.36,1),box-shadow .35s,border-color .3s}
+
+/* NAV LINK UNDERLINE */
+.nav-links a{position:relative}
+.nav-links a::after{content:'';position:absolute;bottom:-3px;left:0;width:0;height:1px;background:#fff;transition:width .25s ease}
+.nav-links a:hover::after{width:100%}
+
+/* BUTTON TRANSITIONS */
+.btn-outline-light,.btn-wa-hero,.nav-cta,.form-submit,.price-btn,.btn-wa-big{transition:all .25s cubic-bezier(.22,.61,.36,1)}
+
+/* COUNTER HIGHLIGHT */
+@keyframes countPop{0%{transform:scale(1)}50%{transform:scale(1.06)}100%{transform:scale(1)}}
+.stat-num.popped{animation:countPop .4s ease}
+
+/* LANG */
+[data-ru]{display:none!important}
+body.ru [data-en]{display:none!important}
+body.ru [data-ru]{display:revert!important}
+
+/* RESPONSIVE */
+@media(max-width:1100px){
+  nav{padding:16px 28px}
+  .nav-links{display:none}
+  .nav-hamburger{display:flex}
+
+  /* Hero: full width, add bg image behind dark overlay */
+  #hero{grid-template-columns:1fr}
+  .hero-left{
+    min-height:100vh;
+    padding:100px 36px 80px;
+    background-image:linear-gradient(to bottom,rgba(14,28,47,0.93) 0%,rgba(14,28,47,0.97) 100%),
+      url('https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=900&q=60&fm=webp');
+    background-size:cover;
+    background-position:center;
+  }
+  .hero-right{display:none}
+  .hero-inner{padding-top:0}
+
+  /* Why section: full width, bg image */
+  #why{grid-template-columns:1fr}
+  .why-right{display:none}
+  .why-left{
+    padding:72px 36px;
+    background-image:linear-gradient(to bottom,rgba(14,28,47,0.95) 0%,rgba(14,28,47,0.98) 100%),
+      url('https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=900&q=50&fm=webp');
+    background-size:cover;
+    background-position:center;
+  }
+
+  #contact{grid-template-columns:1fr}
+  .contact-right{padding:60px 36px}
+  .contact-left{padding:72px 36px}
+  .services-grid{grid-template-columns:1fr 1fr}
+  .features-grid{grid-template-columns:1fr 1fr}
+  .stats-grid{grid-template-columns:1fr 1fr}
+  .stat-item:nth-child(2){border-right:none}
+  .process-grid{grid-template-columns:1fr 1fr}
+  .proj-grid{display:flex;flex-direction:column;gap:12px}
+  .proj-grid > div{display:flex;flex-direction:column;gap:12px}
+  .proj-card.tall{grid-row:auto;aspect-ratio:4/3}
+  .proj-ov{opacity:1}
+  .proj-info{transform:none}
+  .testi-grid{grid-template-columns:1fr}
+  .pricing-grid{grid-template-columns:1fr;max-width:440px;margin:0 auto}
+  .faq-grid{grid-template-columns:1fr}
+  .faq-img-wrap{display:none}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:32px}
+  #services,#features,#process,#projects,#testimonials,#pricing,#faq,footer{padding-left:36px;padding-right:36px}
+}
+
+@media(max-width:640px){
+  nav{padding:14px 18px}
+  .nav-logo{font-size:16px}
+  .lang-toggle{display:none}
+  .nav-cta{font-size:12px;padding:7px 13px}
+  .mobile-menu{top:57px}
+
+  .hero-left{padding:88px 20px 60px}
+  h1{font-size:clamp(34px,9vw,48px)}
+  .hero-sub{font-size:14px}
+  .hero-stats{margin-top:36px}
+  .hero-stat-item{padding:16px 18px}
+  .hero-stat-num{font-size:26px}
+  .hero-ctas{flex-direction:column;gap:12px}
+  .btn-outline-light,.btn-wa-hero{width:100%;justify-content:center}
+
+  .services-grid{grid-template-columns:1fr}
+  .svc-card{aspect-ratio:4/3}
+  .svc-desc{max-height:80px!important;opacity:1!important}
+
+  .features-grid{grid-template-columns:1fr 1fr}
+  .features-hdr{flex-direction:column;align-items:flex-start;gap:14px}
+  .features-hdr-right{max-width:none}
+
+  .stats-grid{grid-template-columns:1fr 1fr}
+  .stat-num{font-size:38px}
+
+  .process-grid{grid-template-columns:1fr}
+
+  .why-left{padding:60px 20px}
+  .why-nav{display:none}
+
+  .testi-grid{grid-template-columns:1fr}
+
+  #services,#features,#process,#projects,#testimonials,#pricing,#faq{
+    padding-left:20px;padding-right:20px;padding-top:60px;padding-bottom:60px
+  }
+  .pricing-grid{max-width:none}
+
+  .contact-left,.contact-right{padding:52px 20px}
+  .form-row{grid-template-columns:1fr}
+
+  footer{padding:40px 20px 32px}
+  .footer-grid{grid-template-columns:1fr}
+  .footer-bottom{flex-direction:column;gap:10px;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Expert<span>Fix</span>Services</a>
+  <div class="nav-links">
+    <a href="#why" data-en>Why ICF</a><a href="#why" data-ru>Почему ICF</a>
+    <a href="#projects" data-en>Projects</a><a href="#projects" data-ru>Проекты</a>
+    <a href="#pricing" data-en>Pricing</a><a href="#pricing" data-ru>Цены</a>
+    <a href="#faq">FAQ</a>
+    <a href="#contact" data-en>Contact</a><a href="#contact" data-ru>Контакт</a>
+  </div>
+  <div class="nav-right">
+    <div class="lang-toggle">
+      <button class="lang-btn active" onclick="setLang('en')">EN</button>
+      <button class="lang-btn" onclick="setLang('ru')">RU</button>
+    </div>
+    <a href="#contact" class="nav-cta" onclick="event.preventDefault();closeMobileMenu();document.getElementById('contact').scrollIntoView({behavior:'smooth'})">
+      <span data-en>Get a Quote</span><span data-ru>Смета</span>
+    </a>
+    <button class="nav-hamburger" id="hamburger" onclick="toggleMobileMenu()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#why" onclick="closeMobileMenu()" data-en>Why ICF</a>
+  <a href="#why" onclick="closeMobileMenu()" data-ru>Почему ICF</a>
+  <a href="#projects" onclick="closeMobileMenu()" data-en>Projects</a>
+  <a href="#projects" onclick="closeMobileMenu()" data-ru>Проекты</a>
+  <a href="#pricing" onclick="closeMobileMenu()" data-en>Pricing</a>
+  <a href="#pricing" onclick="closeMobileMenu()" data-ru>Цены</a>
+  <a href="#faq" onclick="closeMobileMenu()">FAQ</a>
+  <a href="#contact" onclick="closeMobileMenu()" data-en>Contact</a>
+  <a href="#contact" onclick="closeMobileMenu()" data-ru>Контакт</a>
+  <div class="mobile-menu-bottom">
+    <div class="lang-toggle" style="width:fit-content">
+      <button class="lang-btn active" onclick="setLang('en')">EN</button>
+      <button class="lang-btn" onclick="setLang('ru')">RU</button>
+    </div>
+    <a href="https://wa.me/353874919556" class="btn-wa-big" target="_blank">
+      <i data-lucide="message-circle" style="width:17px;height:17px"></i>
+      WhatsApp
+    </a>
+  </div>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-left">
+    <div class="hero-inner">
+      <div class="hero-eyebrow reveal" data-en>ICF Construction · Ireland</div>
+      <div class="hero-eyebrow reveal" data-ru>ICF Строительство · Ирландия</div>
+      <h1 class="reveal d1" data-en>We'll build you<br>a new home.<br>And a new <em>life.</em></h1>
+      <h1 class="reveal d1" data-ru>Мы построим<br>ваш новый дом.<br>И новую <em>жизнь.</em></h1>
+      <p class="hero-sub reveal d2" data-en>Ireland's premium ICF block home builders. Energy-efficient, faster to build, and crafted to last 100+ years across all 32 counties.</p>
+      <p class="hero-sub reveal d2" data-ru>Премиальное ICF строительство по всей Ирландии. Энергоэффективно, быстро и на 100+ лет.</p>
+      <div class="hero-ctas reveal d3">
+        <a href="#contact" class="btn-outline-light" onclick="event.preventDefault();document.getElementById('contact').scrollIntoView({behavior:'smooth'})">
+          <i data-lucide="file-text" style="width:15px;height:15px"></i>
+          <span data-en>Get Free Quote</span><span data-ru>Бесплатная смета</span>
+        </a>
+        <a href="https://wa.me/353874919556" class="btn-wa-hero" target="_blank">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+          <span data-en>WhatsApp Us</span><span data-ru>Написать в WhatsApp</span>
+        </a>
+      </div>
+      <div class="hero-stats reveal d4">
+        <div class="hero-stat-item">
+          <div class="hero-stat-num">120+</div>
+          <div class="hero-stat-label" data-en>Homes Built<br>in Ireland</div>
+          <div class="hero-stat-label" data-ru>Домов<br>построено</div>
+        </div>
+        <div class="hero-stat-item">
+          <div class="hero-stat-num">15+</div>
+          <div class="hero-stat-label" data-en>Years of<br>Experience</div>
+          <div class="hero-stat-label" data-ru>Лет<br>опыта</div>
+        </div>
+        <div class="hero-stat-item">
+          <div class="hero-stat-num">40%</div>
+          <div class="hero-stat-label" data-en>Energy<br>Savings</div>
+          <div class="hero-stat-label" data-ru>Экономия<br>энергии</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=1200&q=80&fm=webp" alt="Modern Home Interior" loading="eager" fetchpriority="high" decoding="sync">
+    <div class="hero-badge">
+      <strong>98%</strong>
+      <span data-en>Client Satisfaction Rate</span>
+      <span data-ru>Удовлетворённость клиентов</span>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <div class="marquee-item">ICF Block Construction <span class="marquee-dot"></span></div>
+    <div class="marquee-item">All Ireland Coverage <span class="marquee-dot"></span></div>
+    <div class="marquee-item">40% Energy Savings <span class="marquee-dot"></span></div>
+    <div class="marquee-item">15+ Years Experience <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Free Consultation <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Certified Builders <span class="marquee-dot"></span></div>
+    <div class="marquee-item">ICF Block Construction <span class="marquee-dot"></span></div>
+    <div class="marquee-item">All Ireland Coverage <span class="marquee-dot"></span></div>
+    <div class="marquee-item">40% Energy Savings <span class="marquee-dot"></span></div>
+    <div class="marquee-item">15+ Years Experience <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Free Consultation <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Certified Builders <span class="marquee-dot"></span></div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="services-hdr reveal">
+    <div class="sec-eyebrow center" data-en>Our Services</div>
+    <div class="sec-eyebrow center" data-ru>Наши услуги</div>
+    <h2 class="sec-h2" style="text-align:center" data-en>Built for every<br><em>stage of your home.</em></h2>
+    <h2 class="sec-h2" style="text-align:center" data-ru>Для каждого<br><em>этапа вашего дома.</em></h2>
+  </div>
+  <div class="services-grid">
+    <div class="svc-card reveal">
+      <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=700&q=75&fm=webp" alt="ICF Self Build" loading="lazy" decoding="async">
+      <div class="svc-ov"></div>
+      <div class="svc-info">
+        <div class="svc-tag" data-en>Service / 01</div>
+        <div class="svc-tag" data-ru>Услуга / 01</div>
+        <div class="svc-name" data-en>Personalised<br>Self-Build</div>
+        <div class="svc-name" data-ru>Индивидуальный<br>самострой</div>
+        <div class="svc-desc" data-en>Your vision, your budget. We guide you through every stage of the ICF self-build process.</div>
+        <div class="svc-desc" data-ru>Ваше видение, ваш бюджет. Сопровождаем на каждом этапе ICF строительства.</div>
+      </div>
+    </div>
+    <div class="svc-card reveal d1">
+      <img src="https://images.unsplash.com/photo-1613977257363-707ba9348227?w=700&q=75&fm=webp" alt="Full Turnkey">
+      <div class="svc-ov"></div>
+      <div class="svc-info">
+        <div class="svc-tag" data-en>Service / 02</div>
+        <div class="svc-tag" data-ru>Услуга / 02</div>
+        <div class="svc-name" data-en>Quality Over<br>Quantity</div>
+        <div class="svc-name" data-ru>Качество<br>важнее объёма</div>
+        <div class="svc-desc" data-en>Full turnkey builds with certified ICF labour, architectural drawings, and 10-year warranty.</div>
+        <div class="svc-desc" data-ru>Полный подряд с сертифицированными мастерами ICF и 10-летней гарантией.</div>
+      </div>
+    </div>
+    <div class="svc-card reveal d2">
+      <img src="https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=700&q=75&fm=webp" alt="Premium Homes">
+      <div class="svc-ov"></div>
+      <div class="svc-info">
+        <div class="svc-tag" data-en>Service / 03</div>
+        <div class="svc-tag" data-ru>Услуга / 03</div>
+        <div class="svc-name" data-en>Our Professional<br>Family</div>
+        <div class="svc-name" data-ru>Наша<br>профессиональная семья</div>
+        <div class="svc-desc" data-en>Premium bespoke homes 250+ sq.m with dedicated project manager and smart home integration.</div>
+        <div class="svc-desc" data-ru>Премиальные дома 250+ кв.м с персональным менеджером и умным домом.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY ICF -->
+<section id="why">
+  <div class="why-left">
+    <div class="sec-eyebrow left reveal" data-en>Why Choose ICF</div>
+    <div class="sec-eyebrow left reveal" data-ru>Почему ICF</div>
+    <h2 class="sec-h2 light reveal d1" data-en>What You Can Expect<br>When You Choose Us</h2>
+    <h2 class="sec-h2 light reveal d1" data-ru>Что вы получите,<br>выбрав нас</h2>
+    <p class="why-sub reveal d2" data-en>ICF (Insulated Concrete Form) is the global standard for energy-efficient construction. In Ireland's wet climate, it outperforms every traditional method.</p>
+    <p class="why-sub reveal d2" data-ru>ICF — мировой стандарт энергоэффективного строительства. В ирландском климате он превосходит все традиционные методы.</p>
+    <div class="why-list reveal d2">
+      <div class="why-item">
+        <div class="why-num">01</div>
+        <div class="why-text">
+          <h4 data-en>Up to 40% less heating cost</h4><h4 data-ru>До 40% меньше затрат на отопление</h4>
+          <p data-en>ICF walls have 6× better insulation. Your heating bills drop from day one.</p>
+          <p data-ru>Стены ICF в 6 раз лучше изолируют. Счета за тепло падают с первого дня.</p>
+        </div>
+      </div>
+      <div class="why-item">
+        <div class="why-num">02</div>
+        <div class="why-text">
+          <h4 data-en>30% faster build time</h4><h4 data-ru>На 30% быстрее строительство</h4>
+          <p data-en>ICF systems interlock and stack quickly. Less time on site, faster move-in.</p>
+          <p data-ru>Системы ICF собираются быстро. Меньше времени на площадке.</p>
+        </div>
+      </div>
+      <div class="why-item">
+        <div class="why-num">03</div>
+        <div class="why-text">
+          <h4 data-en>Stronger than traditional masonry</h4><h4 data-ru>Прочнее традиционной кладки</h4>
+          <p data-en>Reinforced concrete core resists fire, wind, and moisture.</p>
+          <p data-ru>Армированное бетонное ядро устойчиво к огню, ветру и влаге.</p>
+        </div>
+      </div>
+      <div class="why-item">
+        <div class="why-num">04</div>
+        <div class="why-text">
+          <h4 data-en>Eco-friendly and sustainable</h4><h4 data-ru>Экологично и устойчиво</h4>
+          <p data-en>Lower carbon footprint, less waste, a home that lasts 100+ years.</p>
+          <p data-ru>Меньший углеродный след, меньше отходов, дом на 100+ лет.</p>
+        </div>
+      </div>
+    </div>
+    <div class="why-nav reveal d3">
+      <button class="why-nav-btn" onclick="document.getElementById('process').scrollIntoView({behavior:'smooth'})">←</button>
+      <button class="why-nav-btn" onclick="document.getElementById('features').scrollIntoView({behavior:'smooth'})">→</button>
+    </div>
+  </div>
+  <div class="why-right">
+    <div class="why-tag">ICF / CROSS-SECTION</div>
+    <img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=900&q=75&fm=webp" alt="Modern Home">
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="features-hdr reveal">
+    <div>
+      <div class="sec-eyebrow left" data-en>Why Choose Us?</div>
+      <div class="sec-eyebrow left" data-ru>Почему мы?</div>
+      <h2 class="sec-h2" data-en>We believe that a home<br>is <em>the most personal</em> reflection of you.</h2>
+      <h2 class="sec-h2" data-ru>Мы верим, что дом —<br><em>самое личное</em> отражение вас.</h2>
+    </div>
+    <p class="features-hdr-right reveal d1" data-en>That's why we listen, understand, and build with passion, pride, and decades of expertise.</p>
+    <p class="features-hdr-right reveal d1" data-ru>Поэтому мы слушаем, понимаем и строим со страстью, гордостью и десятилетиями опыта.</p>
+  </div>
+  <div class="features-grid">
+    <div class="feat-card reveal">
+      <div class="feat-icon"><i data-lucide="heart" style="width:20px;height:20px"></i></div>
+      <h4 data-en>Relationships First</h4><h4 data-ru>Отношения прежде всего</h4>
+      <p data-en>We don't just build homes, we build enduring relationships with every client.</p>
+      <p data-ru>Мы строим не только дома, но и долгосрочные отношения с каждым клиентом.</p>
+    </div>
+    <div class="feat-card reveal d1">
+      <div class="feat-icon"><i data-lucide="award" style="width:20px;height:20px"></i></div>
+      <h4 data-en>Quality Over All</h4><h4 data-ru>Качество превыше всего</h4>
+      <p data-en>We only work with A-grade trades, partners and suppliers across all 32 counties.</p>
+      <p data-ru>Работаем только с подрядчиками и материалами класса А.</p>
+    </div>
+    <div class="feat-card reveal d2">
+      <div class="feat-icon"><i data-lucide="users" style="width:20px;height:20px"></i></div>
+      <h4 data-en>Artisans at Heart</h4><h4 data-ru>Мастера по призванию</h4>
+      <p data-en>Certified ICF specialists with 15+ years of hands-on construction experience.</p>
+      <p data-ru>Сертифицированные ICF специалисты с 15+ годами практического опыта.</p>
+    </div>
+    <div class="feat-card reveal d3">
+      <div class="feat-icon"><i data-lucide="home" style="width:20px;height:20px"></i></div>
+      <h4 data-en>Happy Homes</h4><h4 data-ru>Счастливые дома</h4>
+      <p data-en>We believe good design helps you feel happy and at home from the first day.</p>
+      <p data-ru>Хороший дизайн делает вас счастливым с первого дня.</p>
+    </div>
+    <div class="feat-card reveal">
+      <div class="feat-icon"><i data-lucide="clock" style="width:20px;height:20px"></i></div>
+      <h4 data-en>Long Haul</h4><h4 data-ru>Надолго</h4>
+      <p data-en>We provide a 25-year structural warranty on every ICF build we complete.</p>
+      <p data-ru>Предоставляем 25-летнюю структурную гарантию на каждый ICF объект.</p>
+    </div>
+    <div class="feat-card reveal d1">
+      <div class="feat-icon"><i data-lucide="leaf" style="width:20px;height:20px"></i></div>
+      <h4 data-en>Eco Conscious</h4><h4 data-ru>Экологичность</h4>
+      <p data-en>Lower carbon footprint construction. ICF homes qualify for A1 BER ratings.</p>
+      <p data-ru>Строительство с меньшим углеродным следом. Рейтинг BER A1.</p>
+    </div>
+    <div class="feat-card reveal d2">
+      <div class="feat-icon"><i data-lucide="map-pin" style="width:20px;height:20px"></i></div>
+      <h4 data-en>All of Ireland</h4><h4 data-ru>Вся Ирландия</h4>
+      <p data-en>We operate across all 32 counties — both Republic and Northern Ireland.</p>
+      <p data-ru>Работаем по всем 32 округам — и Республика, и Северная Ирландия.</p>
+    </div>
+    <div class="feat-card reveal d3">
+      <div class="feat-icon"><i data-lucide="layers" style="width:20px;height:20px"></i></div>
+      <h4 data-en>All in One</h4><h4 data-ru>Всё включено</h4>
+      <p data-en>From concept to completion. We handle planning, design, build, and handover.</p>
+      <p data-ru>От идеи до сдачи. Планирование, дизайн, строительство.</p>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section id="stats">
+  <div class="stats-grid">
+    <div class="stat-item reveal">
+      <div class="stat-num" data-count="120">0</div>
+      <div class="stat-label" data-en>Homes built across Ireland</div>
+      <div class="stat-label" data-ru>Домов построено по Ирландии</div>
+    </div>
+    <div class="stat-item reveal d1">
+      <div class="stat-num" data-count="40">0</div>
+      <div class="stat-label" data-en>% average energy saving</div>
+      <div class="stat-label" data-ru>% средняя экономия энергии</div>
+    </div>
+    <div class="stat-item reveal d2">
+      <div class="stat-num" data-count="32">0</div>
+      <div class="stat-label" data-en>Counties covered</div>
+      <div class="stat-label" data-ru>Округов охвачено</div>
+    </div>
+    <div class="stat-item reveal d3">
+      <div class="stat-num" data-count="98">0</div>
+      <div class="stat-label" data-en>% client satisfaction rate</div>
+      <div class="stat-label" data-ru>% удовлетворённость клиентов</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="process-hdr">
+    <div class="sec-eyebrow left reveal" data-en>How It Works</div>
+    <div class="sec-eyebrow left reveal" data-ru>Как это работает</div>
+    <h2 class="sec-h2 reveal d1" data-en>From brief to build<br><em>in 4 steps.</em></h2>
+    <h2 class="sec-h2 reveal d1" data-ru>От брифа до<br><em>стройки за 4 шага.</em></h2>
+  </div>
+  <div class="process-grid">
+    <div class="proc-card reveal">
+      <div class="proc-step">Step 01</div>
+      <h3 data-en>Free Consultation</h3><h3 data-ru>Бесплатная консультация</h3>
+      <p data-en>We visit your site or meet online. Discuss your vision, budget, and timeline. No obligations.</p>
+      <p data-ru>Выезжаем на объект или встречаемся онлайн. Обсуждаем видение, бюджет и сроки.</p>
+    </div>
+    <div class="proc-card reveal d1">
+      <div class="proc-step">Step 02</div>
+      <h3 data-en>Design & Planning</h3><h3 data-ru>Проектирование</h3>
+      <p data-en>Our architects create detailed ICF drawings. Full planning permission support included.</p>
+      <p data-ru>Архитекторы создают ICF-чертежи. Полное сопровождение разрешений включено.</p>
+    </div>
+    <div class="proc-card reveal d2">
+      <div class="proc-step">Step 03</div>
+      <h3 data-en>ICF Build</h3><h3 data-ru>Строительство ICF</h3>
+      <p data-en>Certified team stacks ICF blocks, places reinforcement, and pours concrete. Fast and clean.</p>
+      <p data-ru>Команда укладывает блоки, армирует и заливает бетон. Быстро и чисто.</p>
+    </div>
+    <div class="proc-card reveal d3">
+      <div class="proc-step">Step 04</div>
+      <h3 data-en>Handover & Warranty</h3><h3 data-ru>Сдача и гарантия</h3>
+      <p data-en>Full walkthrough, documentation, and a 10-year structural warranty. Keys in your hands.</p>
+      <p data-ru>Полный осмотр, документация и 10-летняя гарантия. Ключи в ваших руках.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="proj-hdr">
+    <div>
+      <div class="sec-eyebrow left reveal" data-en>Previous Works</div>
+      <div class="sec-eyebrow left reveal" data-ru>Наши работы</div>
+      <h2 class="sec-h2 reveal d1" data-en>We know your time is precious,<br>so let us take care<br>of every detail.</h2>
+      <h2 class="sec-h2 reveal d1" data-ru>Ваше время ценно —<br>мы позаботимся<br>о каждой детали.</h2>
+    </div>
+    <a href="#contact" class="btn-outline-light reveal d1" style="align-self:flex-end;border-color:rgba(0,0,0,0.18);color:var(--text);white-space:nowrap" onclick="event.preventDefault();document.getElementById('contact').scrollIntoView({behavior:'smooth'})">
+      <span data-en>Start Your Project</span><span data-ru>Начать проект</span>
+    </a>
+  </div>
+  <div class="proj-grid">
+    <div class="proj-card tall reveal">
+      <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&q=75&fm=webp" alt="Dublin">
+      <div class="proj-ov"></div>
+      <div class="proj-info">
+        <div class="proj-tag">Case / 01 — Dublin</div>
+        <div class="proj-name" data-en>4-Bed Family Home</div>
+        <div class="proj-name" data-ru>4-комнатный дом</div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <div class="proj-card reveal d1">
+        <img src="https://images.unsplash.com/photo-1613977257363-707ba9348227?w=700&q=75&fm=webp" alt="Cork">
+        <div class="proj-ov"></div>
+        <div class="proj-info">
+          <div class="proj-tag">Case / 02 — Cork</div>
+          <div class="proj-name" data-en>Modern Bungalow</div>
+          <div class="proj-name" data-ru>Современный бунгало</div>
+        </div>
+      </div>
+      <div class="proj-card reveal d2">
+        <img src="https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=700&q=75&fm=webp" alt="Galway">
+        <div class="proj-ov"></div>
+        <div class="proj-info">
+          <div class="proj-tag">Case / 03 — Galway</div>
+          <div class="proj-name" data-en>Countryside Retreat</div>
+          <div class="proj-name" data-ru>Загородный дом</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="testi-meta">
+    <div class="sec-eyebrow left reveal" data-en>Testimonials</div>
+    <div class="sec-eyebrow left reveal" data-ru>Отзывы</div>
+    <h2 class="sec-h2 light reveal d1" data-en>What our clients<br><em>are saying.</em></h2>
+    <h2 class="sec-h2 light reveal d1" data-ru>Что говорят<br><em>наши клиенты.</em></h2>
+  </div>
+  <div class="testi-grid">
+    <div class="testi-card reveal">
+      <div class="testi-stars">
+        <svg class="star" style="fill:#FFB800;color:#FFB800" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg class="star" style="fill:#FFB800;color:#FFB800" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg class="star" style="fill:#FFB800;color:#FFB800" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg class="star" style="fill:#FFB800;color:#FFB800" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg class="star" style="fill:#FFB800;color:#FFB800" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      </div>
+      <p class="testi-text" data-en>"ExpertFixServices built our family home in Co. Wicklow. The ICF walls have made an unbelievable difference to our heating bills. Couldn't recommend them more highly."</p>
+      <p class="testi-text" data-ru>"ExpertFixServices построили наш дом в Уиклоу. Стены ICF невероятно снизили наши счета за отопление."</p>
+      <div class="testi-author">
+        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=80&q=80" class="testi-avatar" alt="Liam">
+        <div>
+          <div class="testi-name">Liam O'Brien</div>
+          <div class="testi-role">Co. Wicklow</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card feat reveal d1">
+      <div class="testi-stars">
+        <svg class="star" style="fill:rgba(255,255,255,0.85);color:rgba(255,255,255,0.85)" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg class="star" style="fill:rgba(255,255,255,0.85);color:rgba(255,255,255,0.85)" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg class="star" style="fill:rgba(255,255,255,0.85);color:rgba(255,255,255,0.85)" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg class="star" style="fill:rgba(255,255,255,0.85);color:rgba(255,255,255,0.85)" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg class="star" style="fill:rgba(255,255,255,0.85);color:rgba(255,255,255,0.85)" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      </div>
+      <p class="testi-text" data-en>"From first consultation to handover — the entire process was professional and on time. The team handled everything. Absolutely class operation."</p>
+      <p class="testi-text" data-ru>"От первой консультации до сдачи — весь процесс профессионально и в срок. Команда взяла на себя всё. Абсолютный класс."</p>
+      <div class="testi-author" style="border-color:rgba(255,255,255,0.1)">
+        <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&q=80" class="testi-avatar" alt="Siobhan">
+        <div>
+          <div class="testi-name">Siobhan Byrne</div>
+          <div class="testi-role">Co. Cork</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card reveal d2">
+      <div class="testi-stars">
+        <svg class="star" style="fill:#FFB800;color:#FFB800" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg class="star" style="fill:#FFB800;color:#FFB800" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg class="star" style="fill:#FFB800;color:#FFB800" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg class="star" style="fill:#FFB800;color:#FFB800" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg class="star" style="fill:#FFB800;color:#FFB800" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      </div>
+      <p class="testi-text" data-en>"We saved an estimated 38% on our annual heating costs. The build quality is exceptional. ExpertFixServices exceeded every expectation."</p>
+      <p class="testi-text" data-ru>"Мы сэкономили около 38% на отоплении. Качество строительства исключительное. ExpertFixServices превзошли все ожидания."</p>
+      <div class="testi-author">
+        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=80&q=80" class="testi-avatar" alt="Declan">
+        <div>
+          <div class="testi-name">Declan Murphy</div>
+          <div class="testi-role">Co. Galway</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="pricing-hdr">
+    <div class="sec-eyebrow center reveal" data-en>Packages</div>
+    <div class="sec-eyebrow center reveal" data-ru>Пакеты</div>
+    <h2 class="sec-h2 reveal d1" style="text-align:center" data-en>Transparent pricing.<br><em>No surprises.</em></h2>
+    <h2 class="sec-h2 reveal d1" style="text-align:center" data-ru>Прозрачные цены.<br><em>Без сюрпризов.</em></h2>
+    <p style="font-size:14px;color:var(--muted);max-width:480px;margin:16px auto 0;line-height:1.7;font-weight:300;text-align:center" class="reveal d2" data-en>All packages include ICF materials, certified labour, and structural warranty.</p>
+    <p style="font-size:14px;color:var(--muted);max-width:480px;margin:16px auto 0;line-height:1.7;font-weight:300;text-align:center" class="reveal d2" data-ru>Все пакеты включают материалы ICF, сертифицированный труд и гарантию.</p>
+  </div>
+  <div class="pricing-grid">
+    <div class="price-card reveal">
+      <div class="price-tier">STARTER</div>
+      <div class="price-amount"><sup>€</sup>1,650</div>
+      <div class="price-period" data-en>per sq.m — starting from</div>
+      <div class="price-period" data-ru>за кв.м — от</div>
+      <div class="price-sub" data-en>Ideal for self-builds up to 150 sq.m</div>
+      <div class="price-sub" data-ru>Идеально для самостроя до 150 кв.м</div>
+      <div class="price-div"></div>
+      <div class="price-feat"><i data-lucide="check" class="chk"></i><span data-en>ICF block supply & installation</span><span data-ru>Поставка и монтаж ICF блоков</span></div>
+      <div class="price-feat"><i data-lucide="check" class="chk"></i><span data-en>Foundation work</span><span data-ru>Фундаментные работы</span></div>
+      <div class="price-feat"><i data-lucide="check" class="chk"></i><span data-en>Concrete pour & reinforcement</span><span data-ru>Заливка бетона и армирование</span></div>
+      <div class="price-feat"><i data-lucide="check" class="chk"></i><span data-en>5-year warranty</span><span data-ru>5-летняя гарантия</span></div>
+      <button class="price-btn pbtn-out" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})"><span data-en>Get Quote</span><span data-ru>Получить цену</span></button>
+    </div>
+    <div class="price-card hit reveal d1">
+      <div class="price-badge">MOST POPULAR</div>
+      <div class="price-tier">FULL BUILD</div>
+      <div class="price-amount"><sup>€</sup>2,200</div>
+      <div class="price-period" data-en>per sq.m — full turnkey</div>
+      <div class="price-period" data-ru>за кв.м — под ключ</div>
+      <div class="price-sub" data-en>Complete ICF home 150–250 sq.m.</div>
+      <div class="price-sub" data-ru>Полный ICF дом 150–250 кв.м.</div>
+      <div class="price-div"></div>
+      <div class="price-feat"><i data-lucide="check" class="chk"></i><span data-en>Everything in Starter</span><span data-ru>Всё из Starter</span></div>
+      <div class="price-feat"><i data-lucide="check" class="chk"></i><span data-en>Architectural drawings</span><span data-ru>Архитектурные чертежи</span></div>
+      <div class="price-feat"><i data-lucide="check" class="chk"></i><span data-en>Planning permission support</span><span data-ru>Сопровождение разрешений</span></div>
+      <div class="price-feat"><i data-lucide="check" class="chk"></i><span data-en>Roof, windows & doors</span><span data-ru>Кровля, окна и двери</span></div>
+      <div class="price-feat"><i data-lucide="check" class="chk"></i><span data-en>10-year structural warranty</span><span data-ru>10-летняя гарантия</span></div>
+      <button class="price-btn pbtn-ghost" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})"><span data-en>Get Quote</span><span data-ru>Получить цену</span></button>
+    </div>
+    <div class="price-card reveal d2">
+      <div class="price-tier">PREMIUM</div>
+      <div class="price-amount"><sup>€</sup>2,900</div>
+      <div class="price-period" data-en>per sq.m — bespoke</div>
+      <div class="price-period" data-ru>за кв.м — индивидуально</div>
+      <div class="price-sub" data-en>Large custom homes 250+ sq.m with premium finishes.</div>
+      <div class="price-sub" data-ru>Большие дома на заказ 250+ кв.м.</div>
+      <div class="price-div"></div>
+      <div class="price-feat"><i data-lucide="check" class="chk"></i><span data-en>Everything in Full Build</span><span data-ru>Всё из Full Build</span></div>
+      <div class="price-feat"><i data-lucide="check" class="chk"></i><span data-en>Interior design consultation</span><span data-ru>Консультация дизайнера</span></div>
+      <div class="price-feat"><i data-lucide="check" class="chk"></i><span data-en>Smart home integration</span><span data-ru>Умный дом</span></div>
+      <div class="price-feat"><i data-lucide="check" class="chk"></i><span data-en>Dedicated project manager</span><span data-ru>Персональный менеджер</span></div>
+      <button class="price-btn pbtn-out" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})"><span data-en>Get Quote</span><span data-ru>Получить цену</span></button>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="faq-hdr">
+    <div class="sec-eyebrow left reveal" data-en>FAQ</div>
+    <div class="sec-eyebrow left reveal" data-ru>Вопросы</div>
+    <h2 class="sec-h2 reveal d1" data-en>Common questions<br><em>answered.</em></h2>
+    <h2 class="sec-h2 reveal d1" data-ru>Ответы на<br><em>частые вопросы.</em></h2>
+  </div>
+  <div class="faq-grid">
+    <div class="faq-list">
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <span class="faq-q-text" data-en>What is ICF construction and how does it work?</span>
+          <span class="faq-q-text" data-ru>Что такое ICF строительство и как оно работает?</span>
+          <div class="faq-icon"><i data-lucide="plus" style="width:13px;height:13px"></i></div>
+        </div>
+        <div class="faq-a"><p data-en>ICF uses hollow foam blocks that stack like LEGO, then get filled with reinforced concrete. The foam stays permanently, providing insulation on both sides of the wall.</p><p data-ru>ICF использует полые пенопластовые блоки, которые укладываются как LEGO, затем заполняются армированным бетоном. Пена остаётся навсегда.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <span class="faq-q-text" data-en>How much does an ICF home cost vs traditional block?</span>
+          <span class="faq-q-text" data-ru>Насколько дороже ICF по сравнению с традиционным строительством?</span>
+          <div class="faq-icon"><i data-lucide="plus" style="width:13px;height:13px"></i></div>
+        </div>
+        <div class="faq-a"><p data-en>ICF builds typically cost 5–10% more upfront, but 30–40% savings on energy bills mean most homeowners break even within 5–7 years.</p><p data-ru>ICF на 5–10% дороже, но экономия на энергии 30–40% даёт окупаемость за 5–7 лет.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <span class="faq-q-text" data-en>Do you cover all of Ireland including Northern Ireland?</span>
+          <span class="faq-q-text" data-ru>Работаете ли вы по всей Ирландии включая Северную?</span>
+          <div class="faq-icon"><i data-lucide="plus" style="width:13px;height:13px"></i></div>
+        </div>
+        <div class="faq-a"><p data-en>Yes. We operate across all 32 counties — both the Republic and Northern Ireland. We handle all local planning requirements.</p><p data-ru>Да. Работаем по всем 32 округам — и Республика, и Северная Ирландия.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <span class="faq-q-text" data-en>How long does an ICF build take from start to finish?</span>
+          <span class="faq-q-text" data-ru>Сколько времени занимает строительство от начала до конца?</span>
+          <div class="faq-icon"><i data-lucide="plus" style="width:13px;height:13px"></i></div>
+        </div>
+        <div class="faq-a"><p data-en>A typical 200 sq.m home takes 10–14 months from planning to handover. The structural shell can be done in 6–8 weeks on site.</p><p data-ru>Типичный дом 200 кв.м — 10–14 месяцев от планирования до сдачи. Оболочка за 6–8 недель.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <span class="faq-q-text" data-en>Do ICF homes qualify for Irish government energy grants?</span>
+          <span class="faq-q-text" data-ru>Подходят ли ICF дома под ирландские энергетические гранты?</span>
+          <div class="faq-icon"><i data-lucide="plus" style="width:13px;height:13px"></i></div>
+        </div>
+        <div class="faq-a"><p data-en>Yes. ICF homes routinely achieve A1–A2 BER ratings, qualifying for maximum SEAI grants. We help you navigate the process.</p><p data-ru>Да. ICF дома достигают рейтинга BER A1–A2 и дают право на максимальные гранты SEAI.</p></div>
+      </div>
+    </div>
+    <div class="faq-img-wrap reveal d1">
+      <img src="https://images.unsplash.com/photo-1487958449943-2429e8be8625?w=700&q=75&fm=webp" alt="Construction">
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-left">
+    <div class="sec-eyebrow left reveal" data-en>Get in Touch</div>
+    <div class="sec-eyebrow left reveal" data-ru>Свяжитесь с нами</div>
+    <h2 class="sec-h2 light reveal d1" data-en>Let's build your<br><em>dream home.</em></h2>
+    <h2 class="sec-h2 light reveal d1" data-ru>Построим ваш<br><em>дом мечты.</em></h2>
+    <p class="cl-sub reveal d2" data-en>Fill the form or reach us directly. We respond to all enquiries within 24 hours.</p>
+    <p class="cl-sub reveal d2" data-ru>Заполните форму или свяжитесь напрямую. Отвечаем в течение 24 часов.</p>
+    <div class="c-detail reveal d2">
+      <div class="c-icon"><i data-lucide="phone" style="width:18px;height:18px"></i></div>
+      <div>
+        <div class="c-label" data-en>Phone</div><div class="c-label" data-ru>Телефон</div>
+        <div class="c-val">+353 87 491 9556</div>
+      </div>
+    </div>
+    <div class="c-detail reveal d2">
+      <div class="c-icon"><i data-lucide="mail" style="width:18px;height:18px"></i></div>
+      <div>
+        <div class="c-label">Email</div>
+        <div class="c-val">info@expertfixservices.ie</div>
+      </div>
+    </div>
+    <div class="c-detail reveal d2">
+      <div class="c-icon"><i data-lucide="map-pin" style="width:18px;height:18px"></i></div>
+      <div>
+        <div class="c-label" data-en>Coverage</div><div class="c-label" data-ru>Охват</div>
+        <div class="c-val" data-en>All 32 Counties of Ireland</div>
+        <div class="c-val" data-ru>Все 32 округа Ирландии</div>
+      </div>
+    </div>
+    <div class="wa-block reveal d3">
+      <h4 data-en>Prefer WhatsApp?</h4><h4 data-ru>Предпочитаете WhatsApp?</h4>
+      <p data-en>Message us directly. Available Mon–Sat, 8am–6pm.</p>
+      <p data-ru>Напишите нам напрямую. Пн–Сб, 8:00–18:00.</p>
+      <a href="https://wa.me/353874919556?text=Hi%2C%20I%27m%20interested%20in%20ICF%20construction" class="btn-wa-big" target="_blank">
+        <i data-lucide="message-circle" style="width:17px;height:17px"></i>
+        <span data-en>Chat on WhatsApp</span><span data-ru>Написать в WhatsApp</span>
+      </a>
+    </div>
+  </div>
+  <div class="contact-right">
+    <form onsubmit="submitForm(event)" class="reveal d1">
+      <div class="form-row">
+        <div>
+          <label data-en>First Name</label><label data-ru>Имя</label>
+          <input type="text" placeholder="John" required>
+        </div>
+        <div>
+          <label data-en>Last Name</label><label data-ru>Фамилия</label>
+          <input type="text" placeholder="Murphy" required>
+        </div>
+      </div>
+      <div>
+        <label>Email</label>
+        <input type="email" placeholder="john@example.com" required>
+      </div>
+      <div>
+        <label data-en>Phone</label><label data-ru>Телефон</label>
+        <input type="tel" placeholder="+353...">
+      </div>
+      <div>
+        <label data-en>County</label><label data-ru>Округ</label>
+        <select>
+          <option value="" data-en>Select county...</option>
+          <option value="" data-ru>Выберите округ...</option>
+          <option>Dublin</option><option>Cork</option><option>Galway</option>
+          <option>Limerick</option><option>Waterford</option><option>Kerry</option>
+          <option>Kildare</option><option>Meath</option><option>Wicklow</option>
+          <option>Wexford</option><option>Tipperary</option><option>Clare</option>
+          <option>Donegal</option><option>Mayo</option><option>Sligo</option>
+          <option>Belfast</option><option>Antrim</option><option>Armagh</option>
+          <option>Down</option><option>Tyrone / Derry</option>
+        </select>
+      </div>
+      <div>
+        <label data-en>Tell us about your project</label><label data-ru>Расскажите о вашем проекте</label>
+        <textarea placeholder="Size, location, timeline, budget..."></textarea>
+      </div>
+      <button type="submit" class="form-submit">
+        <span data-en>Send Enquiry</span><span data-ru>Отправить запрос</span>
+      </button>
+      <p class="form-note" data-en>We respond within 24 hours. No spam, ever.</p>
+      <p class="form-note" data-ru>Отвечаем в течение 24 часов. Никакого спама.</p>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="footer-logo">Expert<span>Fix</span>Services</div>
+      <p data-en>Ireland's leading ICF block home builders. Energy-efficient, durable, and beautifully built homes across all 32 counties.</p>
+      <p data-ru>Ведущие ICF строители Ирландии. Энергоэффективные, прочные и красивые дома по всем 32 округам.</p>
+    </div>
+    <div class="footer-col">
+      <h5 data-en>Company</h5><h5 data-ru>Компания</h5>
+      <a href="#why" data-en>Why ICF</a><a href="#why" data-ru>Почему ICF</a>
+      <a href="#projects" data-en>Projects</a><a href="#projects" data-ru>Проекты</a>
+      <a href="#testimonials" data-en>Reviews</a><a href="#testimonials" data-ru>Отзывы</a>
+    </div>
+    <div class="footer-col">
+      <h5>Services</h5>
+      <a href="#pricing" data-en>ICF Self-Build</a><a href="#pricing" data-ru>Самострой</a>
+      <a href="#pricing" data-en>Full Turnkey</a><a href="#pricing" data-ru>Под ключ</a>
+      <a href="#pricing" data-en>Premium Build</a><a href="#pricing" data-ru>Премиум</a>
+    </div>
+    <div class="footer-col">
+      <h5 data-en>Contact</h5><h5 data-ru>Контакт</h5>
+      <a href="tel:+353874919556">+353 87 491 9556</a>
+      <a href="mailto:info@expertfixservices.ie">info@expertfixservices.ie</a>
+      <a href="https://wa.me/353874919556" target="_blank">WhatsApp</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy" data-en>© 2024 ExpertFixServices. All rights reserved.</div>
+    <div class="footer-copy" data-ru>© 2024 ExpertFixServices. Все права защищены.</div>
+    <div class="footer-tag">ICF · IRELAND</div>
+  </div>
+</footer>
+
+<!-- CHAT FAB -->
+<button class="chat-fab" onclick="toggleChat()" title="AI Assistant">
+  <div class="chat-fab-badge"></div>
+  <i data-lucide="bot" style="width:22px;height:22px"></i>
+</button>
+
+<div class="chat-window" id="chatWindow">
+  <div class="chat-head">
+    <div class="chat-avatar"><i data-lucide="bot" style="width:18px;height:18px"></i></div>
+    <div class="chat-head-info">
+      <h4>EFS Assistant</h4>
+      <p data-en>Ask me about ICF construction</p>
+      <p data-ru>Спросите про ICF</p>
+    </div>
+    <div class="chat-status"></div>
+  </div>
+  <div class="chat-body" id="chatBody">
+    <div class="msg bot" data-en>Hi! I'm the ExpertFixServices AI assistant. Ask me anything about ICF construction, costs, timelines, or our services.</div>
+    <div class="msg bot" data-ru>Привет! Спросите меня о строительстве ICF, стоимости или сроках.</div>
+  </div>
+  <div class="chat-chips" id="chatChips">
+    <div class="chip" onclick="askChip(this)" data-en>What is ICF?</div>
+    <div class="chip" onclick="askChip(this)" data-ru>Что такое ICF?</div>
+    <div class="chip" onclick="askChip(this)" data-en>How much does it cost?</div>
+    <div class="chip" onclick="askChip(this)" data-ru>Сколько стоит?</div>
+    <div class="chip" onclick="askChip(this)" data-en>Build timeline?</div>
+    <div class="chip" onclick="askChip(this)" data-ru>Сроки?</div>
+  </div>
+  <div class="chat-footer">
+    <input class="chat-input" id="chatInput" placeholder="Type a message..." onkeydown="if(event.key==='Enter')sendChat()">
+    <button class="chat-send" onclick="sendChat()"><i data-lucide="send" style="width:14px;height:14px"></i></button>
+  </div>
+</div>
+
+<!-- WA FLOAT -->
+<a href="https://wa.me/353874919556" class="wa-float" target="_blank" title="WhatsApp">
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+</a>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  lucide.createIcons();
+  initReveal();
+  initCounters();
+  setLang('en');
+  // Lazy load all non-hero images
+  document.querySelectorAll('img:not([loading="eager"])').forEach(img => {
+    img.loading = 'lazy';
+    img.decoding = 'async';
+  });
+});
+
+// MOBILE MENU
+function toggleMobileMenu() {
+  const m = document.getElementById('mobileMenu');
+  const b = document.getElementById('hamburger');
+  const open = m.classList.toggle('open');
+  b.classList.toggle('open', open);
+  document.body.style.overflow = open ? 'hidden' : '';
+}
+function closeMobileMenu() {
+  document.getElementById('mobileMenu').classList.remove('open');
+  document.getElementById('hamburger').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+// LANG
+function setLang(lang) {
+  document.body.classList.toggle('ru', lang === 'ru');
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll(`.lang-btn:${lang==='en'?'first':'last'}-child`).forEach(b => b.classList.add('active'));
+}
+
+// REVEAL
+function initReveal() {
+  const els = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if(e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+  }, {threshold: 0.1});
+  els.forEach(el => obs.observe(el));
+}
+
+// COUNTERS
+function initCounters() {
+  const els = document.querySelectorAll('[data-count]');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if(e.isIntersecting) {
+        const target = +e.target.dataset.count;
+        let start = 0;
+        const step = target / 60;
+        const timer = setInterval(() => {
+          start += step;
+          if(start >= target) { e.target.textContent = target + (target < 50 ? '%' : '+'); clearInterval(timer); }
+          else e.target.textContent = Math.floor(start) + (target < 50 ? '%' : '+');
+        }, 20);
+        obs.unobserve(e.target);
+      }
+    });
+  }, {threshold: 0.5});
+  els.forEach(el => obs.observe(el));
+}
+
+// FAQ
+function toggleFaq(el) {
+  const item = el.parentElement;
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+  if(!isOpen) item.classList.add('open');
+}
+
+// CHAT
+const CHAT_API = '/api/chat';
+const chatHistory = [];
+
+function toggleChat() {
+  const w = document.getElementById('chatWindow');
+  w.classList.toggle('open');
+  document.querySelector('.chat-fab-badge').style.display = 'none';
+}
+
+function addMsg(text, type) {
+  const body = document.getElementById('chatBody');
+  const div = document.createElement('div');
+  div.className = 'msg ' + type;
+  div.textContent = text;
+  body.appendChild(div);
+  body.scrollTop = body.scrollHeight;
+  return div;
+}
+
+function addTyping() {
+  const body = document.getElementById('chatBody');
+  const div = document.createElement('div');
+  div.className = 'msg bot typing-indicator';
+  div.innerHTML = '<span></span><span></span><span></span>';
+  body.appendChild(div);
+  body.scrollTop = body.scrollHeight;
+  return div;
+}
+
+async function sendToAI(userMsg) {
+  chatHistory.push({ role: 'user', content: userMsg });
+  const typing = addTyping();
+  try {
+    const res = await fetch(CHAT_API, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ messages: chatHistory })
+    });
+    const data = await res.json();
+    typing.remove();
+    if (data.reply) {
+      chatHistory.push({ role: 'assistant', content: data.reply });
+      addMsg(data.reply, 'bot');
+    } else {
+      addMsg('Sorry, something went wrong. Please try WhatsApp instead.', 'bot');
+    }
+  } catch {
+    typing.remove();
+    addMsg("Can't connect to AI right now. Message us on WhatsApp — we reply fast! 💬", 'bot');
+  }
+}
+
+function sendChat() {
+  const input = document.getElementById('chatInput');
+  const msg = input.value.trim();
+  if (!msg) return;
+  addMsg(msg, 'user');
+  input.value = '';
+  document.getElementById('chatChips').style.display = 'none';
+  sendToAI(msg);
+}
+
+function askChip(el) {
+  const msg = el.textContent;
+  addMsg(msg, 'user');
+  document.getElementById('chatChips').style.display = 'none';
+  sendToAI(msg);
+}
+
+// FORM
+async function submitForm(e) {
+  e.preventDefault();
+  const form = e.target;
+  const btn = form.querySelector('.form-submit');
+  const inputs = form.querySelectorAll('input,textarea,select');
+  const [firstName, lastName, email, phone, county, message] = inputs;
+  btn.textContent = 'Sending...';
+  btn.disabled = true;
+  const text = `🏗 New Lead - ExpertFixServices\n\n👤 Name: ${firstName.value} ${lastName.value}\n📧 Email: ${email.value}\n📞 Phone: ${phone.value||'-'}\n📍 County: ${county.value||'-'}\n💬 Message: ${message.value||'-'}`;
+  try {
+    const res = await fetch(`https://api.telegram.org/bot8800130158:AAFTXzeCgN10r_imlynsGLoIGvaVHo8mvo4/sendMessage`, {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({chat_id:'962753238', text, parse_mode:'HTML'})
+    });
+    const data = await res.json();
+    if(data.ok) {
+      btn.textContent = '✓ Sent! We\'ll be in touch within 24h';
+      btn.style.background = '#16A34A';
+      form.reset();
+    } else throw new Error();
+  } catch {
+    btn.textContent = 'Error — try WhatsApp instead';
+    btn.style.background = '#DC2626';
+    btn.disabled = false;
+  }
+}
+</script>
+</body>
+</html>
